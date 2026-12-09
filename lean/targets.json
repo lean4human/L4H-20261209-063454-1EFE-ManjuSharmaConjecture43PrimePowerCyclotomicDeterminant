@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-063454-1EFE-ManjuSharmaConjecture43PrimePowerCyclotomicDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Manju and Sharma conjecture that for every choice of the data below the multiplication matrix \\(A\\) satisfies\n\\[\n|\\det A|=p^{\\,p^{e_1}}.\n\\]\nEquivalently, its determinant is \\(\\pm p^{\\,p^{e_1}}\\), as in the paper.",
+          "title": "Manju–Sharma Conjecture 4.3 on the determinant of multiplication by a difference of prime-power roots of unity",
+          "value": "The formula gives the exact index of the image of multiplication by the difference of the two twists on the ring of integers. This matrix is the one used to test integral solvability in the paper's study of inner twisted derivations."
+        },
+        "zh": {
+          "statement": "Manju 和 Sharma 猜想，对下述每组满足条件的数据，乘法矩阵 \\(A\\) 都满足\n\\[\n|\\det A|=p^{\\,p^{e_1}}.\n\\]\n等价地，按原文写法，其行列式为 \\(\\pm p^{\\,p^{e_1}}\\)。",
+          "title": "Manju–Sharma 关于素数幂次单位根之差的乘法行列式猜想 4.3",
+          "value": "该公式给出乘以两个扭曲映射在单位根处取值之差时，像在整数环中的精确指数。论文用这个乘法矩阵研究内扭导子所对应的整系数方程能否求解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Praveen Manju",
+          "Rajendra Kumar Sharma"
+        ],
+        "locator": "arXiv:2412.03507v2, §4.2, Conjecture 4.3 (p. 20). The multiplication matrix and the exponent representatives are defined in §4 (p. 12).",
+        "path": "README.md",
+        "prior_credit": "Praveen Manju and Rajendra Kumar Sharma proposed Conjecture 4.3. In the cited version they report computations for seven pairs (k, p). The general Lean proof uses Mathlib's prime-power cyclotomic norm formula after factoring the difference and passing from the integral multiplication matrix to the field norm.",
+        "revision": "e8a67a03f39ac8452583cf6e835b950ad434bbea",
+        "sha256": "a5252ec657f0639b0bb8c75791d79dd83fca94342b3aab3e8658fb0b6ab165d3"
+      },
+      "state": "preparing",
+      "target_digest": "f080c6465b3a7755dddd0f740bc381178e6955d219f91a6888638def27bc5f76"
+    }
+  }
 }
