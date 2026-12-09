@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent k = 0 gives n = 1 and falls outside page 3. The exponent k = 1 is expressly excluded on page 20. The first allowed order for p = 2 is n = 4.",
+      "clause": "prime-power-cyclotomic-domain",
+      "conclusion": "Every field and primitive root covered by the paper is admitted by the Lean antecedents. Conversely a primitive root of the full order generates a singleton cyclotomic extension over ℚ.",
+      "definitions": "A rational prime is represented by the positive natural prime p. The singleton cyclotomic extension over ℚ together with IsPrimitiveRoot specifies the paper's field ℚ(ζ) and a generator of order p^k.",
+      "dependencies": "NumberField provides the rational number field structure and finiteness. IsCyclotomicExtension and IsPrimitiveRoot express generation by roots of unity and exact multiplicative order.",
+      "hypotheses": "Page 3 supplies n ≥ 3, and page 20 requires n = p^k and k ∈ ℕ different from one. Together these give k ≥ 2. Prime p gives p^k ≠ 0, which supplies the Lean instance NeZero.",
+      "nonvacuity": "For any p and k in the source domain one may take the cyclotomic field of order p^k with its distinguished primitive root. The case ℚ(i) realizes p = 2 and k = 2.",
+      "quantifiers": "Section 4.2 and Conjecture 4.3 quantify over every rational prime p and every permitted exponent k. The Lean quantifiers then take each cyclotomic number field of the specified order and each primitive root.",
+      "scope_and_credit": "Manju and Sharma state this domain in the introduction on page 3 and in §4.2 on page 20 of arXiv:2412.03507v2. The earlier odd-prime case is described separately on pages 3 and 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 2 and p = 2, the dimension is two and the basis is (1,i). In general the permitted k ≥ 2 and p ≥ 2 ensure k−1 and p−1 are the intended natural exponents and factors.",
+      "clause": "ring-of-integers-and-power-basis",
+      "conclusion": "The generator equality fixes each ordered column and row basis vector. Since all powers have their prescribed indices, any Lean PowerBasis satisfying the two equalities yields the source's ordered basis.",
+      "definitions": "NumberField.RingOfIntegers K is the integral closure of ℤ in K. The integral element hζ.toInteger has underlying value ζ, and PowerBasis.basis lists the consecutive powers of its generator.",
+      "dependencies": "The fixed Mathlib declarations integralPowerBasisOfPrimePow_gen and integralPowerBasisOfPrimePow_dim give the generator and totient dimension, and Nat.totient_prime_pow gives the displayed dimension.",
+      "hypotheses": "Section 4 identifies the ring of integers with ℤ[ζ], and §4.2 gives φ(p^k) = p^(k−1)(p−1). A prime-power integral power basis exists for every root under the preceding assumptions.",
+      "nonvacuity": "The independent Lean check constructs the power basis for arbitrary admissible p, k, K and ζ. Its generator and dimension satisfy both equalities, so the basis quantifier retains the paper's full domain.",
+      "quantifiers": "For each allowed ζ, the paper uses its full ring of integers and the powers with indices 0 through φ(p^k) − 1. Lean quantifies over every power basis with exactly those generator and dimension data.",
+      "scope_and_credit": "The ring of integers and the integral coefficients of powers appear in §4 on page 12. The exact dimension used in the conjecture is printed in §4.2 and Conjecture 4.3 on page 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is strict at p^k and coprimality excludes exponent zero for p^k ≥ 4. For p = 2 both admissible exponents are odd, so their positive difference is always even.",
+      "clause": "distinct-twists-and-representatives",
+      "conclusion": "The Lean images σ z and τ z are exactly ζ^u and ζ^v in the integral ring. Exchanging the maps multiplies the matrix by −1 and preserves its absolute determinant.",
+      "definitions": "An AlgHom over ℤ preserves one, addition and multiplication and is therefore nonzero on the ring of integers. The source's U(n) gives the Lean bounds u,v < p^k and the two Nat.Coprime conditions.",
+      "dependencies": "The target uses the unital integer AlgHom and the primitive root's integral image. The power basis generates the integral ring, so agreement on the generator implies agreement of maps.",
+      "hypotheses": "The root-image equalities determine the endomorphisms because ζ generates ℤ[ζ]. Distinct maps give distinct unit representatives, and the positive difference hypothesis fixes their orientation.",
+      "nonvacuity": "In ℤ[i], identity and complex conjugation realize u = 1 and v = 3. More generally the cyclotomic conjugates indexed by units each induce an automorphism preserving algebraic integers.",
+      "quantifiers": "Section 4 considers any pair of distinct nonzero integer-algebra endomorphisms. The conjecture's positive exponent difference chooses the orientation with u < v, and Lean quantifies over both maps and both representatives.",
+      "scope_and_credit": "Section 4, page 12 defines the twists and U(n) and discusses swapping the two maps. The factorization in the exact statement of Conjecture 4.3, page 20, requires a positive exponent difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The e = 0 case is allowed and occurs for p = 3, k = 2, u = 1, v = 2. For p = 2 the even difference forces e ≥ 1, and e = k−1 is attained at u = 1 and v = 1 + 2^(k−1).",
+      "clause": "prime-part-of-exponent-difference",
+      "conclusion": "The exponent e in the conclusion equals the paper's e₁. The bounds imply p^e ≤ v−u < p^k and hence e < k, while p ∤ m gives gcd(m,p^k) = 1.",
+      "definitions": "The nonnegative integer e₁ is Lean e. Since v−u is positive, its exact p-part is p^e, and its unique remaining factor is the positive integer m with p ∤ m.",
+      "dependencies": "Natural addition records the difference before subtraction and removes any truncation ambiguity. Nat.Coprime and natural divisibility represent the original arithmetic conditions over positive representatives.",
+      "hypotheses": "With p prime and m > 0, the additive equation v = u + p^e*m implies u < v. It is equivalent to v−u = p^e*m in the source, and the nondivisibility condition fixes the valuation.",
+      "nonvacuity": "The fourth cyclotomic example u = 1, v = 3 gives e = 1 and m = 1, satisfying the bounds and the coprimality conditions with p = 2.",
+      "quantifiers": "The paper takes each admissible pair with v−u factored into an exact p-power and a positive cofactor. Lean quantifies over all natural e and m satisfying this decomposition.",
+      "scope_and_credit": "The exact prime-power factorization is part of Conjecture 4.3 on page 20. Conjecture 4.1 on page 12 instead uses both 2- and p-valuations in the mixed family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With p = 2, k = 2, u = 1 and v = 3, multiplication by −2i in (1,i) has columns (0,−2) and (2,0), so its determinant is 4 = 2^(2^1). Row permutations can change the sign.",
+      "clause": "integral-multiplication-determinant",
+      "conclusion": "The frozen README states |det A| = p^(p^e₁) on lines 5–9. Since p is positive, Int.natAbs equality to p^(p^e) is equivalent to the source's two allowed signs.",
+      "definitions": "The ij entry is the i-th integral coordinate of ζ^j(τ(ζ)−σ(ζ)). Algebra.leftMulMatrix with pb.basis uses those coordinates because each j-th basis element is the j-th power of the generator.",
+      "dependencies": "PowerBasis.basis_eq_pow and Algebra.leftMulMatrix_apply identify the entries. The separate Lean proof uses the integral determinant and norm equality followed by the fixed prime-power field norm formula.",
+      "hypotheses": "The matrix is over ℤ on Fin pb.dim, so the verified dimension equality gives the source's φ(p^k) by φ(p^k) matrix. Commutativity of the ring identifies multiplication on either side.",
+      "nonvacuity": "Distinct exponent images give a nonzero multiplier. Multiplication is invertible over K, so its ordered integral matrix has nonzero determinant, realized explicitly in the fourth cyclotomic example.",
+      "quantifiers": "The determinant is asserted for every admissible collection of the preceding data. The vector β in the source expansion ranges through the integral powers with arbitrary coefficients to specify one linear multiplication operator.",
+      "scope_and_credit": "This is the full determinant assertion on page 20 by Praveen Manju and Rajendra Kumar Sharma. Page 21 reports seven computational pairs. The innerness and outer-class tests are Conjectures 4.4 and 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e = 0 the right side is p because p^0 = 1. At p = 2 and e = k−1 it is 2^(2^(k−1)), including the smallest permitted field of order four.",
+      "clause": "absolute-value-and-sign",
+      "conclusion": "The equality in Lean is the magnitude assertion printed in Conjecture 4.3. With the ordered integral basis the independently compiled proof computes the positive norm before applying natAbs.",
+      "definitions": "Int.natAbs maps an integer determinant to its absolute value as a natural number. The right side is the nested natural power p^(p^e), with e the valuation of the exponent difference.",
+      "dependencies": "Matrix.det and Int.natAbs operate on the finite integral matrix. The proof uses Algebra.norm_eq_matrix_det and Algebra.coe_norm_int to compute that same integer magnitude.",
+      "hypotheses": "Since p is a prime and e is natural, p^(p^e) is positive. An integer with this natural absolute value must equal the positive or negative integer of this magnitude.",
+      "nonvacuity": "For p = 2, k = 2 and the identity/conjugation pair the source's two-sign formula evaluates to ±4. The determinant of the ordered matrix equals +4, so its absolute value is 4.",
+      "quantifiers": "For every choice of the prime-power data the paper gives a two-sign determinant value. The Lean conclusion follows the universal sequence of field, basis, twist and exponent parameters.",
+      "scope_and_credit": "The magnitude and the row-order comment are in §4.2, p. 20 of arXiv:2412.03507v2. Page 21 describes finite SageMath checks by the paper's authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a62b98f3340ce80367cc775e47bf14fcaa4dce750b8f576a15bf72074dba7777",
+  "repository": "lean4human/L4H-20261209-063454-1EFE-ManjuSharmaConjecture43PrimePowerCyclotomicDeterminant",
+  "reviewer_operation": "site-review-4sEjV8cdg0ExDaANM9Fmu_AqTuhLF12mFIgehIdKWKA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages 3, 12 and 20 of arXiv:2412.03507v2 fix the order range, primitive root, integer ring, pair of endomorphisms, unit exponent representatives, exact p-part of their difference, ordered multiplication matrix and determinant up to sign. Every ingredient is represented in the frozen Lean statement, including the integral power basis, which exists by the fixed Mathlib construction. The positive difference orders the twists, and any reversal preserves the magnitude. The dependent statements about derivations are separately numbered Conjectures 4.4 and 5.2. The other determinant claim, Conjecture 4.1, applies to the mixed family. Page 21 lists computations for finite parameter pairs in support of the original assertion.",
+  "source_digest": "a5252ec657f0639b0bb8c75791d79dd83fca94342b3aab3e8658fb0b6ab165d3",
+  "target_id": "proposition"
+}

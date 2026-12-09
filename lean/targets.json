@@ -24,6 +24,30 @@
           "value": "该公式给出乘以两个扭曲映射在单位根处取值之差时，像在整数环中的精确指数。论文用这个乘法矩阵研究内扭导子所对应的整系数方程能否求解。"
         }
       },
+      "review": {
+        "boundary_cases": "The introduction on page 3 sets n ≥ 3 and §4.2 on page 20 excludes k = 1, so k ≥ 2. Prime 2 is included, the minimal order is four, and the difference forces e < k.",
+        "correspondence": {
+          "conclusion": "The integer determinant has absolute value p^(p^e). This is exactly the original value up to sign.",
+          "correspondence": "Section 4 defines the matrix by the coefficient of ζ^i multiplying each β coordinate b_j. Algebra.leftMulMatrix gives the same columns on the power basis. The Lean additive equation records the exact positive difference and natAbs implements the allowed signs.",
+          "definitions": "The field is generated over ℚ by a primitive p^k-th root ζ. The multiplication matrix on the integral power basis represents multiplication by τ(ζ)−σ(ζ) and has size φ(p^k).",
+          "hypotheses": "The order is p^k with p prime and k ≥ 2. Distinct unital twists have unit exponents 0 ≤ u < v < p^k, and v−u has exact p-adic valuation e.",
+          "reviewer": "site-review-4sEjV8cdg0ExDaANM9Fmu_AqTuhLF12mFIgehIdKWKA",
+          "scope": "The proposition covers all of Conjecture 4.3. The mixed family n = 2^r p with p odd belongs to §4.1, and the statements about innerness and outer derivations are separately numbered in §4 and §5.",
+          "source_statement": "Praveen Manju and Rajendra Kumar Sharma, Twisted Derivations in Algebraic Number Fields, arXiv:2412.03507v2, Conjecture 4.3, §4.2, page 20. Section 4, page 12 defines the twists, representatives and matrix."
+        },
+        "dependencies": "Mathlib supplies the cyclotomic extension, primitive roots, the ring of integers, power bases, multiplication matrices and finite determinants. The submitted Lean proof requires only import Target.",
+        "domains": "The prime, the exponent of the order, the two unit exponent representatives, their valuation and the cofactor are natural numbers. The field is over ℚ, and the multiplication matrix and determinant are over ℤ.",
+        "evidence": {
+          "audit_sha256": "2dc204972c0dcdc8fe2a4e4f6815f7bd7e9ade0dc8e55658963a49d10087bf94",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a62b98f3340ce80367cc775e47bf14fcaa4dce750b8f576a15bf72074dba7777"
+        },
+        "nonvacuity": "The integral power basis is constructed for every permitted input by Mathlib. At p = 2 and k = 2, the identity and conjugation on ℤ[i] have u = 1, v = 3, e = 1, m = 1, and the determinant in the basis (1,i) is four.",
+        "preparer": "site-publication-e8a67a03f39ac8452583cf6e835b950ad434bbea",
+        "reviewer": "site-review-4sEjV8cdg0ExDaANM9Fmu_AqTuhLF12mFIgehIdKWKA",
+        "source_sha256": "a5252ec657f0639b0bb8c75791d79dd83fca94342b3aab3e8658fb0b6ab165d3",
+        "target_digest": "f080c6465b3a7755dddd0f740bc381178e6955d219f91a6888638def27bc5f76"
+      },
       "source": {
         "authors": [
           "Praveen Manju",
@@ -35,7 +59,7 @@
         "revision": "e8a67a03f39ac8452583cf6e835b950ad434bbea",
         "sha256": "a5252ec657f0639b0bb8c75791d79dd83fca94342b3aab3e8658fb0b6ab165d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f080c6465b3a7755dddd0f740bc381178e6955d219f91a6888638def27bc5f76"
     }
   }
